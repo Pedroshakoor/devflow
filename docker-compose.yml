@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  devflow-mcp:
+    build: .
+    volumes:
+      - ${PROJECT_ROOT:-./}:/workspace:rw
+      - devflow-data:/data/.devflow
+    environment:
+      - DEVFLOW_PROJECT_NAME=${PROJECT_NAME:-my-project}
+      - DEVFLOW_STACK=${STACK:-generic}
+      - DEVFLOW_ROOT_DIR=/workspace
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    stdin_open: true
+    tty: false
+
+volumes:
+  devflow-data:
